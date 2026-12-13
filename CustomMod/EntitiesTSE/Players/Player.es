@@ -5030,8 +5030,9 @@ functions:
       ((CPlayerAnimator&)*m_penAnimator).BodyAndHeadOrientation(plView);
     }
 
+    // [Cecil] Force first person perspective while zoomed in
     // return player eyes view
-    if (m_iViewState == PVT_PLAYEREYES || _bDiscard3rdView) {
+    if (m_iViewState == PVT_PLAYEREYES || _bDiscard3rdView || m_ulFlags & PLF_ISZOOMING) {
       plView.RelativeToAbsoluteSmooth(plPosLerped);
 
     // 3rd person view
